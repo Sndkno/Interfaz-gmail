@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Plataforma interactiva Norventis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FAF6EF; --surface:#FFFDF8; --soft:#F1E7D7; --soft2:#F7EFE1;
+    --ink:#2B2118; --muted:#6F6255; --faint:#978776;
+    --terra:#9A4A21; --terra-dark:#7E3A18; --terra-soft:#F6E3D3;
+    --sage:#4F6B3A; --sage-soft:#E7EDDA;
+    --amber:#9A6A12; --amber-soft:#F7EBC8;
+    --red:#A63A2E; --red-soft:#F8E0DA;
+    --petrol:#315C6B; --petrol-soft:#DFE9EA;
+    --border:#E2D5C3; --border-strong:#D3BEA2;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(80,55,25,.05),0 10px 30px -18px rgba(80,55,25,.28);
+    --shadow-lift:0 2px 4px rgba(80,55,25,.06),0 18px 38px -18px rgba(80,55,25,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip;max-width:100%}
+  .shell>*,.main,.present-grid>*,.grid-2>*,.inbox-layout>*,.results-grid>*,.ba>*{min-width:0}
+  select{max-width:100%}
+  .mini-mock,.mock-card,.mock-metric,.script-box{min-width:0}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid rgba(154,74,33,.45);outline-offset:2px;border-radius:10px}
+  h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.12}
+  p{margin:0}
+  .serif{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* ---------- Shell ---------- */
+  .shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+  .sidebar{
+    background:linear-gradient(180deg,#F3E9D8,#EFE2CC);
+    border-right:1px solid var(--border);
+    padding:26px 18px 22px;display:flex;flex-direction:column;gap:22px;
+    position:sticky;top:0;height:100vh;
+  }
+  .brand{display:flex;align-items:center;gap:11px;padding:2px 6px}
+  .brand-mark{
+    width:40px;height:40px;border-radius:12px;background:var(--terra);color:#FFF7EA;
+    display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:-.03em;
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);
+  }
+  .brand-name{font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.1}
+  .brand-sub{font-size:12.5px;color:var(--muted)}
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav button{
+    display:flex;align-items:center;gap:11px;text-align:left;width:100%;
+    background:transparent;border:1px solid transparent;border-radius:13px;
+    padding:11px 13px;font-weight:500;color:#4A3B2C;font-size:15.5px;
+    transition:background .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .nav button svg{flex:none;color:var(--faint)}
+  .nav button:hover{background:rgba(255,253,248,.65)}
+  .nav button.active{background:var(--surface);border-color:var(--border);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+  .nav button.active svg{color:var(--terra)}
+  .nav .count{
+    margin-left:auto;background:var(--terra);color:#FFF7EA;font-size:12px;font-weight:700;
+    min-width:23px;height:23px;padding:0 7px;border-radius:999px;display:grid;place-items:center;
+  }
+  .nav .count.sage{background:var(--sage)}
+  .side-note{
+    margin-top:auto;background:rgba(255,253,248,.72);border:1px dashed var(--border-strong);
+    border-radius:16px;padding:14px 15px;font-size:13.5px;color:var(--muted);line-height:1.45;
+  }
+  .side-note strong{color:var(--ink)}
+  .main{padding:30px clamp(20px,4vw,52px) 70px;max-width:1180px;width:100%;margin:0 auto}
+  .topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+  .demo-badge{
+    display:inline-flex;align-items:center;gap:8px;background:var(--amber-soft);color:#6E4D0B;
+    border:1px solid #E8D29A;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;
+  }
+  .demo-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .topbar .spacer{flex:1}
+  .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+  .avatar{
+    width:38px;height:38px;border-radius:50%;background:var(--sage);color:#F4F7EC;
+    display:grid;place-items:center;font-weight:700;font-size:14px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    border-radius:14px;padding:12px 22px;font-weight:600;font-size:15.5px;
+    border:1px solid transparent;text-decoration:none;
+    transition:background .15s ease,transform .12s ease,box-shadow .15s ease,border-color .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--terra);color:#FFF7EA;box-shadow:0 10px 20px -10px rgba(154,74,33,.65),inset 0 -3px 0 rgba(0,0,0,.16)}
+  .btn-primary:hover{background:var(--terra-dark)}
+  .btn-secondary{background:var(--surface);border-color:var(--border-strong);color:var(--ink);box-shadow:var(--shadow)}
+  .btn-secondary:hover{border-color:var(--terra);color:var(--terra-dark)}
+  .btn-sage{background:var(--sage);color:#F4F7EC;box-shadow:0 10px 20px -10px rgba(79,107,58,.6),inset 0 -3px 0 rgba(0,0,0,.16)}
+  .btn-sage:hover{background:#41592F}
+  .btn-danger-soft{background:var(--red-soft);color:var(--red);border-color:#EBC4BB}
+  .btn-danger-soft:hover{background:#F3D2C9}
+  .btn-ghost{background:transparent;color:var(--muted)}
+  .btn-ghost:hover{color:var(--ink);background:var(--soft2)}
+  .btn-big{padding:15px 28px;font-size:16.5px;border-radius:16px;min-height:54px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* ---------- Screens ---------- */
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .screen.active{animation:none}
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+  .page-title{font-size:clamp(30px,4.4vw,42px);font-weight:750}
+  .page-lede{color:var(--muted);font-size:17px;max-width:640px;margin-top:10px}
+  .head-row{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  .head-row .spacer{flex:1}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
+    padding:5px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  .badge-red{background:var(--red-soft);color:var(--red)}
+  .badge-amber{background:var(--amber-soft);color:#7A560D}
+  .badge-green{background:var(--sage-soft);color:var(--sage)}
+  .badge-neutral{background:var(--soft);color:var(--muted)}
+  .badge-petrol{background:var(--petrol-soft);color:var(--petrol)}
+
+  /* Hoy */
+  .greet{font-size:clamp(34px,5vw,50px);font-weight:750}
+  .greet .serif{color:var(--terra);font-weight:600}
+  .greet-sub{font-size:18px;color:var(--muted);margin-top:10px;max-width:620px}
+  .greet-sub strong{color:var(--ink)}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+  .metric{padding:22px 24px;position:relative;overflow:hidden}
+  .metric::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:var(--soft)}
+  .metric.m-terra::after{background:var(--terra)}
+  .metric.m-red::after{background:var(--red)}
+  .metric.m-sage::after{background:var(--sage)}
+  .metric .big{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .metric .label{font-weight:600;margin-top:8px}
+  .metric .hint{color:var(--muted);font-size:14px;margin-top:3px}
+  .grid-2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+  .section-title{font-size:20px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .task-list{display:flex;flex-direction:column;gap:12px}
+  .task{
+    display:flex;gap:15px;align-items:flex-start;width:100%;text-align:left;
+    padding:18px 20px;border-radius:var(--radius);background:var(--surface);
+    border:1px solid var(--border);box-shadow:var(--shadow);color:var(--ink);
+    transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease;
+  }
+  .task:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow-lift)}
+  .task-icon{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center}
+  .ti-red{background:var(--red-soft);color:var(--red)}
+  .ti-amber{background:var(--amber-soft);color:var(--amber)}
+  .ti-sage{background:var(--sage-soft);color:var(--sage)}
+  .ti-terra{background:var(--terra-soft);color:var(--terra)}
+  .ti-petrol{background:var(--petrol-soft);color:var(--petrol)}
+  .task h3{font-size:16.5px;font-weight:650}
+  .task p{color:var(--muted);font-size:14.5px;margin-top:3px}
+  .task .go{margin-left:auto;flex:none;color:var(--faint);align-self:center}
+  .deadlines{padding:20px 22px}
+  .deadline{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--soft)}
+  .deadline:last-child{border-bottom:0;padding-bottom:2px}
+  .deadline:first-of-type{padding-top:2px}
+  .date-chip{
+    flex:none;width:52px;text-align:center;background:var(--soft2);border:1px solid var(--border);
+    border-radius:12px;padding:6px 0 7px;line-height:1.15;
+  }
+  .date-chip .d{font-size:19px;font-weight:800}
+  .date-chip .m{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .deadline h4{margin:2px 0 2px;font-size:15px;font-weight:650}
+  .deadline p{font-size:13.5px;color:var(--muted)}
+  .promise{
+    margin-top:16px;padding:20px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+    background:linear-gradient(120deg,#F7EFE1,#F3E4CF);border:1px solid var(--border);
+    border-radius:var(--radius);
+  }
+  .promise .serif{font-size:23px;color:var(--terra-dark)}
+  .promise p{color:var(--muted);font-size:14.5px;max-width:520px}
+
+  /* Bandeja */
+  .inbox-layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+  .inbox-list{display:flex;flex-direction:column;gap:10px}
+  .mail{
+    text-align:left;width:100%;padding:16px 18px;border-radius:18px;background:var(--surface);
+    border:1px solid var(--border);box-shadow:var(--shadow);color:var(--ink);
+    transition:border-color .15s ease,transform .15s ease;
+  }
+  .mail:hover{transform:translateY(-1px);border-color:var(--border-strong)}
+  .mail.selected{border-color:var(--terra);box-shadow:0 0 0 3px rgba(154,74,33,.16),var(--shadow)}
+  .mail .from{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:5px}
+  .mail h3{font-size:15.5px;font-weight:650;line-height:1.35}
+  .mail p{font-size:13.5px;color:var(--muted);margin-top:4px}
+  .mail .badge{margin-top:11px}
+  .detail{padding:26px clamp(20px,3vw,34px)}
+  .detail h2{font-size:clamp(22px,3vw,28px);font-weight:750;margin:12px 0 8px}
+  .detail .lede{color:var(--muted);font-size:16px;max-width:640px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 6px}
+  .doc{
+    border:1px solid var(--border);border-radius:16px;padding:18px 20px;background:#FFFDF8;position:relative;
+  }
+  .doc .doc-tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .doc .line{font-size:15px;padding:7px 0;border-bottom:1px dashed var(--soft);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .doc .line:last-child{border-bottom:0}
+  .doc .line span:first-child{color:var(--muted)}
+  .doc .line strong{text-align:right}
+  .hl-red{background:var(--red-soft);color:var(--red);padding:1px 8px;border-radius:7px;font-weight:750}
+  .hl-green{background:var(--sage-soft);color:var(--sage);padding:1px 8px;border-radius:7px;font-weight:750}
+  .hl-amber{background:var(--amber-soft);color:#7A560D;padding:1px 8px;border-radius:7px;font-weight:750}
+  .verdict{
+    display:flex;gap:14px;align-items:flex-start;border-radius:16px;padding:17px 20px;margin:18px 0;
+    font-size:15.5px;
+  }
+  .verdict strong{display:block;font-size:16.5px;margin-bottom:2px}
+  .verdict-red{background:var(--red-soft);color:#6E241B}
+  .verdict-green{background:var(--sage-soft);color:#35491F}
+  .verdict-amber{background:var(--amber-soft);color:#5F440A}
+  .verdict svg{flex:none;margin-top:2px}
+  .decision-bar{display:flex;gap:11px;flex-wrap:wrap;margin-top:20px;padding-top:20px;border-top:1px solid var(--soft)}
+  .decision-note{width:100%;font-size:13.5px;color:var(--muted)}
+  .resolved{
+    display:none;align-items:center;gap:12px;margin-top:20px;padding:16px 20px;border-radius:16px;
+    background:var(--sage-soft);color:#35491F;font-weight:600;
+  }
+  .resolved.show{display:flex}
+
+  /* Agentes */
+  .agents-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .agent{padding:24px 26px;display:flex;flex-direction:column;gap:0}
+  .agent-head{display:flex;gap:15px;align-items:flex-start}
+  .agent h3{font-size:19px;font-weight:700}
+  .agent .role{color:var(--muted);font-size:14.5px;margin-top:3px}
+  .agent ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px}
+  .agent li{display:flex;gap:10px;align-items:flex-start}
+  .agent li svg{flex:none;margin-top:3px;color:var(--sage)}
+  .never{
+    margin-top:17px;background:var(--soft2);border:1px solid var(--border);border-radius:14px;
+    padding:13px 16px;font-size:14px;color:var(--muted);
+  }
+  .never strong{color:var(--terra-dark)}
+  .agent-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--soft);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .switch{position:relative;width:54px;height:32px;flex:none;border-radius:999px;border:1px solid var(--border-strong);background:var(--soft);transition:background .18s ease;padding:0;min-height:32px}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFFDF8;box-shadow:0 1px 4px rgba(60,40,15,.3);transition:left .18s ease}
+  .switch[aria-checked="true"]{background:var(--sage);border-color:var(--sage)}
+  .switch[aria-checked="true"]::after{left:25px}
+  .switch-label{font-size:14px;font-weight:600}
+  .agent.off{opacity:.62}
+
+  /* Automatizaciones */
+  .sector-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .sector-btn{
+    display:inline-flex;align-items:center;gap:9px;padding:12px 19px;border-radius:999px;
+    background:var(--surface);border:1.5px solid var(--border);font-weight:600;font-size:15px;color:#4A3B2C;
+    transition:all .15s ease;box-shadow:var(--shadow);
+  }
+  .sector-btn:hover{border-color:var(--terra);color:var(--terra-dark);transform:translateY(-1px)}
+  .sector-btn.active{background:var(--terra);border-color:var(--terra);color:#FFF7EA;box-shadow:0 12px 22px -10px rgba(154,74,33,.7)}
+  .sector-intro{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:20px 0 18px}
+  .sector-intro h2{font-size:26px;font-weight:750}
+  .sector-intro p{color:var(--muted);max-width:560px;margin-top:4px}
+  .auto-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .auto{padding:23px 25px;text-align:left;width:100%;color:var(--ink);transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+  button.auto:hover{transform:translateY(-2px);border-color:var(--border-strong);box-shadow:var(--shadow-lift)}
+  .auto.selected{border-color:var(--terra);box-shadow:0 0 0 3px rgba(154,74,33,.16),var(--shadow)}
+  .auto h3{font-size:18px;font-weight:700;margin:13px 0 6px}
+  .auto p{color:var(--muted);font-size:14.5px}
+  .flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:17px;font-size:13px;font-weight:600}
+  .flow .step{background:var(--soft2);border:1px solid var(--border);padding:6px 11px;border-radius:999px}
+  .flow .step.human{background:var(--terra-soft);border-color:#E4C3A8;color:var(--terra-dark)}
+  .flow .arrow{color:var(--faint)}
+  .auto .saves{margin-top:15px;font-size:13.5px;color:var(--sage);font-weight:700}
+  .auto-detail{margin-top:16px;padding:24px 28px;display:none}
+  .auto-detail.show{display:block;animation:fade .25s ease}
+  .auto-detail h3{font-size:21px;font-weight:750}
+  .auto-detail .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  .auto-detail .col{background:var(--soft2);border:1px solid var(--border);border-radius:15px;padding:15px 17px}
+  .auto-detail .col.human{background:var(--terra-soft);border-color:#E4C3A8}
+  .auto-detail .col h4{margin:0 0 6px;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .auto-detail .col p{font-size:14.5px}
+
+  /* Aprobaciones */
+  .approval{padding:22px 25px;margin-bottom:14px}
+  .approval-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .approval h3{font-size:18px;font-weight:700}
+  .approval .why{color:var(--muted);font-size:15px;margin-top:5px;max-width:680px}
+  .evidence{
+    margin-top:16px;background:var(--soft2);border:1px solid var(--border);border-radius:15px;
+    padding:15px 18px;font-size:14.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  }
+  .evidence .sep{color:var(--faint)}
+  .approval .decision-bar{border-top:0;padding-top:0;margin-top:17px}
+  .approval.done{opacity:.75}
+  .history{padding:22px 25px;margin-top:22px}
+  .history h3{font-size:18px;font-weight:700;margin-bottom:6px}
+  .history-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft);font-size:14.5px;align-items:flex-start}
+  .history-item:last-child{border-bottom:0}
+  .history-item .when{color:var(--faint);font-size:13px;white-space:nowrap;margin-top:1px}
+  .empty{
+    text-align:center;padding:44px 24px;border:1.5px dashed var(--border-strong);border-radius:var(--radius);
+    background:rgba(255,253,248,.6);color:var(--muted);
+  }
+  .empty .serif{font-size:26px;color:var(--terra-dark);display:block;margin-bottom:6px}
+
+  /* Resultados */
+  .ba{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-bottom:16px}
+  .ba-card{padding:25px 27px}
+  .ba-card h3{font-size:15px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:15px}
+  .ba-before h3{color:var(--red)}
+  .ba-after h3{color:var(--sage)}
+  .ba-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15.5px}
+  .ba-card li{display:flex;gap:11px;align-items:flex-start}
+  .ba-card li svg{flex:none;margin-top:3px}
+  .ba-before li svg{color:var(--red)}
+  .ba-after li svg{color:var(--sage)}
+  .ba-arrow{display:grid;place-items:center;color:var(--terra)}
+  .ba-arrow span{width:52px;height:52px;border-radius:50%;background:var(--terra);color:#FFF7EA;display:grid;place-items:center;box-shadow:0 12px 22px -10px rgba(154,74,33,.7)}
+  .results-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+  .chart-card{padding:25px 28px}
+  .chart-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+  .chart-head h3{font-size:19px;font-weight:700}
+  .toggle-group{display:inline-flex;background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:4px;gap:2px}
+  .toggle-group button{border:0;background:transparent;border-radius:999px;padding:8px 17px;font-weight:600;font-size:14px;color:var(--muted);min-height:38px}
+  .toggle-group button.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+  .bars{display:flex;align-items:flex-end;gap:clamp(8px,2.4vw,26px);height:210px;padding:26px 6px 0;border-bottom:2px solid var(--border)}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:0}
+  .bar-val{font-weight:800;font-size:15px;margin-bottom:7px}
+  .bar{width:min(52px,100%);border-radius:10px 10px 0 0;background:var(--sage);transition:height .6s cubic-bezier(.22,1,.36,1);min-height:6px}
+  .bar.terra{background:var(--terra)}
+  .bar-labels{display:flex;gap:clamp(8px,2.4vw,26px);padding:10px 6px 0}
+  .bar-labels span{flex:1;text-align:center;font-size:13px;color:var(--muted);font-weight:600}
+  .chart-note{font-size:13.5px;color:var(--muted);margin-top:16px}
+  .stat-stack{display:flex;flex-direction:column;gap:16px}
+  .stat{padding:21px 24px;display:flex;gap:16px;align-items:center}
+  .stat .big{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .stat p{color:var(--muted);font-size:14.5px;margin-top:3px}
+  .stat strong{font-size:15.5px}
+
+  /* Presentación */
+  .present-wrap{
+    background:linear-gradient(150deg,#FFFDF8,#F7EFE1);border:1px solid var(--border);
+    border-radius:28px;box-shadow:var(--shadow-lift);padding:clamp(24px,4vw,44px);
+  }
+  .present-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .timer-pill{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#FAF1E2;
+    font-weight:700;padding:9px 17px;border-radius:999px;font-size:15px;
+  }
+  .progress-track{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin-bottom:30px}
+  .progress-fill{height:100%;width:0;background:var(--terra);border-radius:999px;transition:width .3s linear}
+  .step-dots{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .step-dot{
+    border:1.5px solid var(--border);background:var(--surface);border-radius:999px;
+    padding:9px 16px;font-weight:600;font-size:14px;color:var(--muted);min-height:42px;
+    display:inline-flex;gap:8px;align-items:center;transition:all .15s ease;
+  }
+  .step-dot:hover{border-color:var(--terra);color:var(--terra-dark)}
+  .step-dot.active{background:var(--terra);border-color:var(--terra);color:#FFF7EA}
+  .step-dot.done{background:var(--sage-soft);border-color:#CBD8B4;color:var(--sage)}
+  .present-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+  .present-time{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);margin-bottom:10px}
+  .present-title{font-size:clamp(30px,4.6vw,46px);font-weight:800}
+  .present-desc{font-size:18px;color:var(--muted);margin-top:14px;max-width:560px}
+  .script-box{
+    margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:18px;
+    padding:20px 23px;box-shadow:var(--shadow);
+  }
+  .script-box .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+  .script-box .serif{font-size:clamp(20px,2.6vw,25px);line-height:1.35;color:var(--ink)}
+  .mini-mock{
+    background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-lift);
+    padding:24px;min-height:300px;display:flex;flex-direction:column;gap:13px;
+  }
+  .mock-bar{display:flex;gap:6px;margin-bottom:4px}
+  .mock-bar span{width:11px;height:11px;border-radius:50%;background:var(--soft);border:1px solid var(--border)}
+  .mock-bar span:first-child{background:var(--terra-soft)}
+  .mock-line{height:15px;border-radius:6px;background:var(--soft2)}
+  .mock-card{border:1px solid var(--border);border-radius:15px;padding:15px 17px;background:#FFFDF8}
+  .mock-card h4{margin:0 0 4px;font-size:16px}
+  .mock-card p{font-size:14px;color:var(--muted)}
+  .mock-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mock-metric{border:1px solid var(--border);border-radius:14px;padding:13px;text-align:center;background:#FFFDF8}
+  .mock-metric .n{font-size:27px;font-weight:800}
+  .mock-metric .t{font-size:12px;color:var(--muted);font-weight:600}
+  .present-controls{display:flex;gap:11px;flex-wrap:wrap;margin-top:32px;align-items:center}
+  .present-controls .spacer{flex:1}
+  .plan-box{margin-top:22px;padding:24px 28px}
+  .plan-box h3{font-size:19px;font-weight:700;margin-bottom:6px}
+  .plan-box>p{color:var(--muted);font-size:15px;max-width:760px}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .plan-item{background:var(--soft2);border:1px solid var(--border);border-radius:15px;padding:16px 18px;font-size:14px;color:var(--muted)}
+  .plan-item strong{color:var(--ink);display:block;font-size:15px;margin-bottom:4px}
+  .plan-item a{color:var(--petrol);font-weight:600}
+  .refs{margin-top:16px;font-size:13.5px;color:var(--muted);line-height:1.9}
+  .refs a{color:var(--petrol);font-weight:600;text-decoration:none;border-bottom:1px solid var(--petrol-soft)}
+  .refs a:hover{border-bottom-color:var(--petrol)}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,90px);background:var(--ink);color:#FAF1E2;
+    padding:15px 24px;border-radius:16px;font-weight:600;font-size:15px;box-shadow:0 22px 44px -16px rgba(43,33,24,.55);
+    display:flex;gap:11px;align-items:center;z-index:60;transition:transform .35s cubic-bezier(.22,1,.36,1);
+    max-width:min(92vw,560px);text-align:left;
+    opacity:0;visibility:hidden;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+  .toast svg{color:#B9D29A;flex:none}
+
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px}
+  footer .spacer{flex:1}
+  footer strong{color:var(--ink)}
+
+  @media (max-width:1020px){
+    .inbox-layout{grid-template-columns:1fr}
+    .inbox-list{flex-direction:row;flex-wrap:wrap}
+    .mail{flex:1 1 260px}
+    .present-grid{grid-template-columns:1fr}
+    .auto-detail .cols{grid-template-columns:repeat(2,1fr)}
+    .plan-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:840px){
+    .shell{grid-template-columns:1fr}
+    .sidebar{position:static;height:auto;padding:18px 16px 14px;gap:14px;border-right:0;border-bottom:1px solid var(--border)}
+    .side-note{display:none}
+    .nav{flex-direction:row;flex-wrap:wrap}
+    .nav button{width:auto;flex:1 1 30%;justify-content:center;padding:10px 8px;font-size:14.5px}
+    .nav button svg{display:none}
+    .nav .count{margin-left:2px}
+    .main{padding:22px 16px 60px}
+    .metrics{grid-template-columns:1fr}
+    .metric{display:flex;align-items:center;gap:18px}
+    .metric .big{font-size:40px}
+    .grid-2,.agents-grid,.auto-grid,.results-grid{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr}
+    .ba{grid-template-columns:1fr}
+    .ba-arrow span{transform:rotate(90deg)}
+    .plan-grid{grid-template-columns:1fr}
+    .auto-detail .cols{grid-template-columns:1fr}
+    .who .who-text{display:none}
+    .btn-big{width:100%}
+    .present-controls .btn{flex:1 1 42%}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">N</div>
+      <div>
+        <div class="brand-name">Norventis</div>
+        <div class="brand-sub">Agentes para tu equipo</div>
+      </div>
+    </div>
+    <nav class="nav" id="mainNav" aria-label="Pantallas de la demo">
+      <button type="button" data-screen="hoy" class="active">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        Hoy
+      </button>
+      <button type="button" data-screen="bandeja">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg>
+        Bandeja <span class="count" id="navInboxCount">2</span>
+      </button>
+      <button type="button" data-screen="agentes">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.3 4.4 1.9 5 4.8"/></svg>
+        Agentes
+      </button>
+      <button type="button" data-screen="automatizaciones">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h13"/><path d="m14 3 3 3-3 3"/><path d="M20 18H7"/><path d="m10 15-3 3 3 3"/></svg>
+        Automatizaciones
+      </button>
+      <button type="button" data-screen="aprobaciones">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5 11 13.5 15 9.5"/><circle cx="12" cy="12" r="9.2"/></svg>
+        Aprobaciones <span class="count sage" id="navApprovalCount">3</span>
+      </button>
+      <button type="button" data-screen="resultados">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>
+        Resultados
+      </button>
+      <button type="button" data-screen="presentacion">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8 5 2.5-5 2.5Z"/><path d="M12 17v3"/><path d="M8 21h8"/></svg>
+        Presentación
+      </button>
+    </nav>
+    <div class="side-note">
+      <strong>El agente propone. Tú decides.</strong><br/>
+      Nada se envía ni se tramita sin tu aprobación.
+    </div>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <main class="main">
+    <div class="topbar">
+      <span class="demo-badge"><span class="dot"></span>Demo con datos ficticios</span>
+      <div class="spacer"></div>
+      <div class="who">
+        <span class="who-text">Despacho de ejemplo</span>
+        <span class="avatar" aria-hidden="true">M</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="presentBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>
+        Presentar demo
+      </button>
+    </div>
+
+    <!-- ===== HOY ===== -->
+    <section class="screen active" id="screen-hoy" aria-label="Hoy">
+      <h1 class="greet">Buenos días, <span class="serif">Marta</span></h1>
+      <p class="greet-sub">Mientras tomabas café, tus agentes han revisado el correo nuevo. <strong><span id="hoyPending">3 cosas</span> necesitan tu decisión</strong> y el resto ya está ordenado.</p>
+
+      <div class="metrics">
+        <div class="card metric m-terra">
+          <div class="big num">12</div>
+          <div><div class="label">Documentos revisados</div><div class="hint">Correo y PDF de esta mañana</div></div>
+        </div>
+        <div class="card metric m-red">
+          <div class="big num">2</div>
+          <div><div class="label">Incoherencias detectadas</div><div class="hint">Antes de tramitar nada</div></div>
+        </div>
+        <div class="card metric m-sage">
+          <div class="big num">4</div>
+          <div><div class="label">Borradores preparados</div><div class="hint">Esperando tu visto bueno</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h2 class="section-title">Necesita tu decisión
+            <button type="button" class="btn btn-secondary" style="margin-left:auto;padding:9px 18px;min-height:42px" data-goto="aprobaciones">Revisar pendientes</button>
+          </h2>
+          <div class="task-list">
+            <button type="button" class="task" data-goto="bandeja">
+              <span class="task-icon ti-red">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>
+              </span>
+              <span>
+                <h3>El juzgado no coincide: Rubí ≠ Sabadell</h3>
+                <p>El asunto dice una cosa y el PDF adjunto, otra. Revisa la evidencia lado a lado.</p>
+              </span>
+              <span class="badge badge-red"><span class="dot"></span>Urgente</span>
+              <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="task" data-goto="aprobaciones">
+              <span class="task-icon ti-amber">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7v5l3.5 2"/></svg>
+              </span>
+              <span>
+                <h3>Plazo de 3 días sin confirmar</h3>
+                <p>El agente ha calculado el vencimiento, pero quiere que lo confirmes tú.</p>
+              </span>
+              <span class="badge badge-amber"><span class="dot"></span>Revisar</span>
+              <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="task" data-goto="aprobaciones">
+              <span class="task-icon ti-sage">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </span>
+              <span>
+                <h3>Borrador de respuesta listo</h3>
+                <p>Respuesta al cliente con el resumen del procedimiento. Solo falta tu OK.</p>
+              </span>
+              <span class="badge badge-green"><span class="dot"></span>Listo</span>
+              <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="promise">
+            <span class="serif">«El agente propone. Tú decides.»</span>
+            <p>Ningún correo sale, ningún plazo se da por bueno y ningún documento se tramita sin que una persona lo apruebe antes.</p>
+          </div>
+        </div>
+
+        <div class="card deadlines">
+          <h2 class="section-title" style="margin-bottom:6px">Vencimientos de la semana</h2>
+          <div class="deadline">
+            <div class="date-chip"><div class="d num">22</div><div class="m">Dic</div></div>
+            <div><h4>Contestación procedimiento 412/2026</h4><p>Juzgado de Sabadell · quedan 4 días</p></div>
+          </div>
+          <div class="deadline">
+            <div class="date-chip"><div class="d num">23</div><div class="m">Dic</div></div>
+            <div><h4>Requerimiento de documentación</h4><p>Cliente ficticio S.L. · borrador preparado</p></div>
+          </div>
+          <div class="deadline">
+            <div class="date-chip"><div class="d num">29</div><div class="m">Dic</div></div>
+            <div><h4>Recurso de reposición</h4><p>Recordatorio programado para el 26</p></div>
+          </div>
+          <div class="deadline">
+            <div class="date-chip"><div class="d num">08</div><div class="m">Ene</div></div>
+            <div><h4>Vista previa señalada</h4><p>Resumen del expediente ya ordenado</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BANDEJA ===== -->
+    <section class="screen" id="screen-bandeja" aria-label="Bandeja">
+      <div class="head-row">
+        <div>
+          <p class="kicker">Bandeja revisada</p>
+          <h1 class="page-title">Cada correo, comprobado <span class="serif" style="color:var(--terra)">antes</span> de tramitarlo</h1>
+          <p class="page-lede">El agente compara asunto, nombre del archivo, primera página del PDF y cuerpo del mensaje. Si algo no cuadra, te lo enseña con la evidencia.</p>
+        </div>
+      </div>
+
+      <div class="inbox-layout">
+        <div class="inbox-list" id="inboxList" role="listbox" aria-label="Correos revisados"></div>
+        <article class="card detail" id="inboxDetail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- ===== AGENTES ===== -->
+    <section class="screen" id="screen-agentes" aria-label="Agentes">
+      <div class="head-row">
+        <div>
+          <p class="kicker">Tu equipo de agentes</p>
+          <h1 class="page-title">Ayudantes con una tarea clara, <span class="serif" style="color:var(--terra)">no robots sueltos</span></h1>
+          <p class="page-lede">Cada agente hace una cosa, sabe qué necesita y tiene límites escritos. Actívalos o páralos cuando quieras: en esta demo puedes probarlo.</p>
+        </div>
+      </div>
+      <div class="agents-grid" id="agentsGrid"></div>
+    </section>
+
+    <!-- ===== AUTOMATIZACIONES ===== -->
+    <section class="screen" id="screen-automatizaciones" aria-label="Automatizaciones">
+      <div class="head-row">
+        <div>
+          <p class="kicker">Automatizaciones por sector</p>
+          <h1 class="page-title">El mismo cuidado, adaptado a <span class="serif" style="color:var(--terra)">tu proceso</span></h1>
+          <p class="page-lede">Elige un sector y mira qué se puede automatizar primero. Pulsa una tarjeta para ver el recorrido completo.</p>
+        </div>
+      </div>
+      <div class="sector-row" id="sectorRow" role="tablist" aria-label="Sectores"></div>
+      <div class="sector-intro">
+        <div>
+          <h2 id="sectorTitle"></h2>
+          <p id="sectorDesc"></p>
+        </div>
+        <span class="badge badge-petrol" id="sectorPain" style="margin-left:auto"></span>
+      </div>
+      <div class="auto-grid" id="autoGrid"></div>
+      <div class="card auto-detail" id="autoDetail" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== APROBACIONES ===== -->
+    <section class="screen" id="screen-aprobaciones" aria-label="Aprobaciones">
+      <div class="head-row">
+        <div>
+          <p class="kicker">Aprobaciones</p>
+          <h1 class="page-title">Tú tienes la <span class="serif" style="color:var(--terra)">última palabra</span></h1>
+          <p class="page-lede">El agente prepara y propone. Nada avanza hasta que tú lo apruebas, pides cambios o lo descartas. Prueba a decidir: todo queda registrado abajo.</p>
+        </div>
+        <span class="badge badge-amber" id="approvalSummary" style="font-size:14px;padding:9px 16px"></span>
+      </div>
+      <div id="approvalList"></div>
+      <div class="card history">
+        <h3>Historial de decisiones</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:8px">Quién aprobó qué y cuándo. Así se aprende de cada error sin perder el control.</p>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- ===== RESULTADOS ===== -->
+    <section class="screen" id="screen-resultados" aria-label="Resultados">
+      <div class="head-row">
+        <div>
+          <p class="kicker">Resultados</p>
+          <h1 class="page-title">Menos revisión repetitiva, <span class="serif" style="color:var(--terra)">menos errores evitables</span></h1>
+          <p class="page-lede">Ejemplo ilustrativo con datos ficticios. La idea no es sustituir a nadie: es quitar trabajo mecánico y cazar el error antes de que cueste dinero.</p>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="card ba-card ba-before">
+          <h3>Antes · a mano</h3>
+          <ul>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Abrir cada correo y cada PDF, uno a uno</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Copiar juzgado, procedimiento y plazo a otra hoja</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>El error se descubre cuando ya se ha tramitado</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Los vencimientos viven en la cabeza de una persona</li>
+          </ul>
+        </div>
+        <div class="ba-arrow" aria-hidden="true">
+          <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 5 7 7-7 7"/></svg></span>
+        </div>
+        <div class="card ba-card ba-after">
+          <h3>Con Norventis</h3>
+          <ul>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>La bandeja llega revisada y ordenada cada mañana</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Los datos se extraen solos, con la evidencia al lado</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>La incoherencia salta antes de tramitar, no después</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Plazos vigilados y recordados, con tu aprobación</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="card chart-card">
+          <div class="chart-head">
+            <h3>Horas de revisión recuperadas</h3>
+            <div class="spacer" style="flex:1"></div>
+            <div class="toggle-group" role="group" aria-label="Periodo">
+              <button type="button" id="chartWeek" class="active">Semana</button>
+              <button type="button" id="chartMonth">Mes</button>
+            </div>
+          </div>
+          <div class="bars" id="chartBars"></div>
+          <div class="bar-labels" id="chartLabels"></div>
+          <p class="chart-note" id="chartNote"></p>
+        </div>
+        <div class="stat-stack">
+          <div class="card stat">
+            <span class="task-icon ti-red"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg></span>
+            <div><span class="big num">9</span><p><strong>errores cazados</strong> antes de tramitar este mes (ejemplo)</p></div>
+          </div>
+          <div class="card stat">
+            <span class="task-icon ti-sage"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span>
+            <div><span class="big num">63</span><p><strong>borradores preparados</strong> y aprobados por el equipo</p></div>
+          </div>
+          <div class="card stat">
+            <span class="task-icon ti-terra"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7v5l3.5 2"/></svg></span>
+            <div><span class="big num">0</span><p><strong>plazos vencidos</strong> sin aviso previo en el ejemplo</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRESENTACIÓN ===== -->
+    <section class="screen" id="screen-presentacion" aria-label="Presentación">
+      <div class="head-row">
+        <div>
+          <p class="kicker">Modo presentación</p>
+          <h1 class="page-title">Graba tu demo en <span class="serif" style="color:var(--terra)">90 segundos</span></h1>
+          <p class="page-lede">Recorrido guiado con guion y temporizador. Pulsa reproducir, habla encima y avanza con las flechas del teclado si lo prefieres.</p>
+        </div>
+      </div>
+
+      <div class="present-wrap">
+        <div class="present-top">
+          <span class="timer-pill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7v5l3.5 2"/></svg>
+            <span class="num" id="timerText">0:00 / 1:30</span>
+          </span>
+          <span class="badge badge-neutral" id="stepCounter">Paso 1 de 6</span>
+          <div class="spacer" style="flex:1"></div>
+          <label for="presentSector" style="font-weight:600;font-size:14.5px;color:var(--muted)">Sector del vídeo</label>
+          <select id="presentSector" style="min-height:46px;border-radius:13px;border:1.5px solid var(--border-strong);background:var(--surface);padding:10px 14px;font:inherit;font-weight:600;color:var(--ink)">
+            <option value="despachos">Despachos y procuradores</option>
+            <option value="gestorias">Gestorías y asesorías</option>
+            <option value="inmobiliarias">Inmobiliarias</option>
+            <option value="clinicas">Clínicas</option>
+            <option value="talleres">Talleres</option>
+          </select>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="step-dots" id="stepDots"></div>
+
+        <div class="present-grid">
+          <div>
+            <p class="present-time num" id="presentTime"></p>
+            <h2 class="present-title" id="presentTitle"></h2>
+            <p class="present-desc" id="presentDesc"></p>
+            <div class="script-box">
+              <div class="tag">Lo que dices tú</div>
+              <p class="serif" id="presentScript"></p>
+            </div>
+          </div>
+          <div class="mini-mock" id="presentMock" aria-hidden="true"></div>
+        </div>
+
+        <div class="present-controls">
+          <button type="button" class="btn btn-secondary btn-big" id="prevStep">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="m11 5-7 7 7 7"/></svg>
+            Anterior
+          </button>
+          <button type="button" class="btn btn-primary btn-big" id="playBtn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M8 5.5v13l11-6.5Z"/></svg>
+            <span id="playLabel">Reproducir recorrido</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-big" id="nextStep">
+            Siguiente
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 5 7 7-7 7"/></svg>
+          </button>
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-ghost" id="restartBtn">Reiniciar</button>
+          <button type="button" class="btn btn-sage btn-big" id="openStepScreen">Abrir esta pantalla</button>
+        </div>
+      </div>
+
+      <div class="card plan-box">
+        <h3>Cómo está hecha y organizada esta plataforma</h3>
+        <p>Plan de estructura de la demo: siete pantallas pensadas para grabar —Hoy, Bandeja, Agentes, Automatizaciones, Aprobaciones, Resultados y Presentación—, datos ficticios, decisiones siempre humanas y un recorrido de 90 segundos con guion.</p>
+        <div class="plan-grid">
+          <div class="plan-item"><strong>Estética humana</strong>Crema, terracota y salvia; tipografía Inter; botones grandes de 44–54 px. Nada de degradados morados, neón ni robots.</div>
+          <div class="plan-item"><strong>Componentes</strong>Sidebar cálida, tarjetas con una idea cada una, comparación de evidencia lado a lado, semáforos con texto y barra de decisión Aprobar / Pedir cambios / Descartar.</div>
+          <div class="plan-item"><strong>Orden de construcción</strong>1) Tokens y botones · 2) Hoy + caso Rubí/Sabadell · 3) Aprobaciones y agentes · 4) Sectores · 5) Resultados y presentación.</div>
+        </div>
+        <p class="refs">
+          Referencias de GitHub evaluadas para la estética y los componentes (re-tematizadas, sin copiar su aspecto por defecto):
+          <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">shadcn/ui</a> (base de componentes, MIT) ·
+          <a href="https://github.com/radix-ui/primitives" target="_blank" rel="noopener">Radix Primitives</a> (accesibilidad, MIT) ·
+          <a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener">Lucide</a> (iconos, ISC) ·
+          <a href="https://github.com/rsms/inter" target="_blank" rel="noopener">Inter</a> (tipografía, OFL) ·
+          <a href="https://github.com/recharts/recharts" target="_blank" rel="noopener">Recharts</a> (gráficos, MIT) ·
+          <a href="https://github.com/tremorlabs/tremor" target="_blank" rel="noopener">Tremor</a> (KPI selectivos, Apache-2.0).
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <span><strong>Norventis</strong> · norventis.es</span>
+      <span>Demo comercial con datos ficticios. Sin promesas garantizadas.</span>
+      <div class="spacer"></div>
+      <span class="serif" style="font-size:17px;color:var(--terra-dark)">El agente propone. Tú decides.</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* ---------- Toast ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    $("#toastText").textContent = msg;
+    $("#toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ $("#toast").classList.remove("show"); }, 3400);
+  }
+
+  /* ---------- Navegación ---------- */
+  var currentScreen = "hoy";
+  function goto(screen){
+    currentScreen = screen;
+    $$(".screen").forEach(function(el){ el.classList.toggle("active", el.id === "screen-" + screen); });
+    $$("#mainNav button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-screen") === screen); });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $$("#mainNav button").forEach(function(b){
+    b.addEventListener("click", function(){ goto(b.getAttribute("data-screen")); });
+  });
+  $$("[data-goto]").forEach(function(el){
+    el.addEventListener("click", function(){ goto(el.getAttribute("data-goto")); });
+  });
+  $("#presentBtn").addEventListener("click", function(){ goto("presentacion"); });
+
+  /* ---------- Bandeja ---------- */
+  var mails = [
+    {
+      id:"rubi", from:"Notificaciones judiciales", time:"08:12", status:"red",
+      statusText:"No coincide el juzgado",
+      subject:"Notificación · Juzgado de Rubí · Procedimiento 412/2026",
+      preview:"Adjunto: notificacion-rubi-412-2026.pdf",
+      title:"El asunto dice Rubí. El PDF dice Sabadell.",
+      lede:"El agente ha comparado las cuatro fuentes antes de que nadie lo tramitara. Tres apuntan a un juzgado y la primera página del PDF, a otro.",
+      left:{ tag:"Correo recibido", rows:[
+        ["Asunto", '<span class="hl-red">Juzgado de Rubí</span>'],
+        ["Archivo adjunto", "notificacion-rubi-412-2026.pdf"],
+        ["Cuerpo del mensaje", "«…comparecencia en Rubí…»"],
+        ["Procedimiento", "412/2026"]
+      ]},
+      right:{ tag:"Primera página del PDF", rows:[
+        ["Encabezado", '<span class="hl-red">Juzgado de Sabadell</span>'],
+        ["Procedimiento", "412/2026"],
+        ["Plazo indicado", "3 días hábiles"],
+        ["Fecha del documento", "17 dic 2026"]
+      ]},
+      verdictClass:"verdict-red",
+      verdictTitle:"Incoherencia detectada: no coincide el juzgado",
+      verdictText:"Si se tramita como Rubí, el plazo y la comparecencia se prepararían para el juzgado equivocado. El agente lo ha parado y te enseña la evidencia.",
+      actions:["Confirmar incoherencia","Pedir revisión","Descartar aviso"],
+      resolvedText:"Incoherencia confirmada y registrada. Se ha preparado un borrador para pedir aclaración."
+    },
+    {
+      id:"plazo", from:"Notificaciones judiciales", time:"08:26", status:"amber",
+      statusText:"Plazo por confirmar",
+      subject:"Requerimiento · Procedimiento 98/2026 · Plazo de 10 días",
+      preview:"Adjunto: requerimiento-98-2026.pdf",
+      title:"Todo cuadra, pero el plazo merece tu ojo.",
+      lede:"Juzgado, procedimiento y cliente coinciden en todas las fuentes. Solo queda confirmar desde qué día cuenta el plazo.",
+      left:{ tag:"Correo recibido", rows:[
+        ["Asunto", '<span class="hl-green">Procedimiento 98/2026</span>'],
+        ["Archivo adjunto", "requerimiento-98-2026.pdf"],
+        ["Cuerpo del mensaje", "«…plazo de 10 días…»"],
+        ["Cliente", "Cliente ficticio S.L."]
+      ]},
+      right:{ tag:"Primera página del PDF", rows:[
+        ["Procedimiento", '<span class="hl-green">98/2026</span>'],
+        ["Plazo indicado", '<span class="hl-amber">10 días desde la notificación</span>'],
+        ["Fecha del documento", "16 dic 2026"],
+        ["Fecha de recepción", "18 dic 2026"]
+      ]},
+      verdictClass:"verdict-amber",
+      verdictTitle:"Revisar: ¿el plazo cuenta desde el 16 o desde el 18?",
+      verdictText:"El agente propone el 18 (recepción) y ha creado el recordatorio, pero no lo da por bueno hasta que tú lo confirmes.",
+      actions:["Confirmar plazo desde el 18","Pedir revisión","Descartar aviso"],
+      resolvedText:"Plazo confirmado desde el 18. Recordatorio activo para dos días antes del vencimiento."
+    },
+    {
+      id:"ok", from:"Cliente ficticio S.L.", time:"09:03", status:"green",
+      statusText:"Todo coincide",
+      subject:"Documentación para el procedimiento 98/2026",
+      preview:"Adjunto: documentacion-cliente.pdf · 6 páginas",
+      title:"Documentación recibida y ordenada.",
+      lede:"El agente ha comprobado que la documentación corresponde al procedimiento abierto y la ha dejado resumida para ti.",
+      left:{ tag:"Correo recibido", rows:[
+        ["Asunto", '<span class="hl-green">Procedimiento 98/2026</span>'],
+        ["Archivo adjunto", "documentacion-cliente.pdf"],
+        ["Cuerpo del mensaje", "«Os envío lo que pedíais»"],
+        ["Páginas", "6"]
+      ]},
+      right:{ tag:"Resumen del agente", rows:[
+        ["Procedimiento", '<span class="hl-green">98/2026</span>'],
+        ["Documentos", "Escritura, DNI, justificante"],
+        ["Falta", "Nada de lo solicitado"],
+        ["Siguiente paso", "Borrador de acuse preparado"]
+      ]},
+      verdictClass:"verdict-green",
+      verdictTitle:"Correcto: coincide con lo solicitado",
+      verdictText:"No hace falta que abras el PDF. Si quieres, aprueba el borrador de acuse de recibo desde Aprobaciones.",
+      actions:["Dar por bueno","Ver borrador de acuse","Descartar aviso"],
+      resolvedText:"Dado por bueno y archivado en el expediente ficticio 98/2026."
+    }
+  ];
+  var selectedMail = "rubi";
+  var resolvedMails = {};
+
+  function badgeFor(status, text){
+    var cls = status === "red" ? "badge-red" : status === "amber" ? "badge-amber" : "badge-green";
+    return '<span class="badge ' + cls + '"><span class="dot"></span>' + text + '</span>';
+  }
+  function renderInbox(){
+    $("#inboxList").innerHTML = mails.map(function(m){
+      var done = resolvedMails[m.id];
+      return '<button type="button" class="mail' + (m.id === selectedMail ? " selected" : "") + '" data-mail="' + m.id + '" role="option" aria-selected="' + (m.id === selectedMail) + '">' +
+        '<span class="from"><span>' + m.from + '</span><span class="num">' + m.time + '</span></span>' +
+        '<h3>' + m.subject + '</h3><p>' + m.preview + '</p>' +
+        (done ? '<span class="badge badge-green"><span class="dot"></span>Resuelto por ti</span>' : badgeFor(m.status, m.statusText)) +
+        '</button>';
+    }).join("");
+    $$("#inboxList .mail").forEach(function(b){
+      b.addEventListener("click", function(){ selectedMail = b.getAttribute("data-mail"); renderInbox(); });
+    });
+
+    var m = mails.filter(function(x){ return x.id === selectedMail; })[0];
+    function docHtml(doc){
+      return '<div class="doc"><div class="doc-tag">' + doc.tag + '</div>' +
+        doc.rows.map(function(r){ return '<div class="line"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>'; }).join("") +
+        '</div>';
+    }
+    var done = resolvedMails[m.id];
+    $("#inboxDetail").innerHTML =
+      badgeFor(m.status, m.statusText) +
+      '<h2>' + m.title + '</h2><p class="lede">' + m.lede + '</p>' +
+      '<div class="compare">' + docHtml(m.left) + docHtml(m.right) + '</div>' +
+      '<div class="verdict ' + m.verdictClass + '">' +
+        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>' +
+        '<div><strong>' + m.verdictTitle + '</strong>' + m.verdictText + '</div></div>' +
+      (done
+        ? '<div class="resolved show"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span>' + done + '</span></div>'
+        : '<div class="decision-bar">' +
+            '<button type="button" class="btn btn-primary btn-big" data-mail-action="0">' + m.actions[0] + '</button>' +
+            '<button type="button" class="btn btn-secondary btn-big" data-mail-action="1">' + m.actions[1] + '</button>' +
+            '<button type="button" class="btn btn-danger-soft btn-big" data-mail-action="2">' + m.actions[2] + '</button>' +
+            '<p class="decision-note">El agente propone. Tú decides. Tu decisión queda registrada y le enseña qué hacer la próxima vez.</p>' +
+          '</div>');
+    $$("#inboxDetail [data-mail-action]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var idx = Number(b.getAttribute("data-mail-action"));
+        if (idx === 2){
+          resolvedMails[m.id] = "Aviso descartado por ti. El agente lo tendrá en cuenta y no repetirá este aviso igual.";
+          toast("Aviso descartado. Queda registrado.");
+        } else if (idx === 1 && m.id === "ok"){
+          goto("aprobaciones");
+          toast("Aquí tienes el borrador de acuse, listo para aprobar.");
+          return;
+        } else if (idx === 1){
+          resolvedMails[m.id] = "Revisión pedida. El agente ha dejado el caso en pausa y ha avisado a la persona responsable.";
+          toast("Revisión pedida. El caso queda en pausa.");
+        } else {
+          resolvedMails[m.id] = m.resolvedText;
+          toast(m.resolvedText);
+        }
+        updateCounts();
+        renderInbox();
+      });
+    });
+  }
+
+  /* ---------- Agentes ---------- */
+  var agents = [
+    { name:"Revisor de correo y documentos", role:"Lee lo que entra y lo deja ordenado", icon:"ti-terra", on:true,
+      does:["Abre correo y PDF nuevos cada mañana","Extrae juzgado, cliente, importe y plazo","Resume en dos líneas lo importante"],
+      never:"Nunca envía respuestas ni archiva nada sin tu visto bueno." },
+    { name:"Detector de incoherencias", role:"Compara fuentes y caza el error a tiempo", icon:"ti-red", on:true,
+      does:["Contrasta asunto, archivo, PDF y cuerpo","Avisa si no cuadran juzgado, cliente o importe","Enseña la evidencia lado a lado"],
+      never:"Nunca «corrige» un documento por su cuenta: propone y espera." },
+    { name:"Preparador de tareas", role:"Deja el trabajo hecho hasta donde puede", icon:"ti-sage", on:true,
+      does:["Redacta borradores con tu tono habitual","Crea la lista de siguientes pasos","Prepara resúmenes para el cliente"],
+      never:"Nunca pulsa «enviar». El borrador siempre pasa por ti." },
+    { name:"Vigilante de plazos", role:"Que ningún vencimiento te pille por sorpresa", icon:"ti-amber", on:true,
+      does:["Ordena los vencimientos de la semana","Recuerda dos días antes y el mismo día","Marca qué plazos aún no has confirmado"],
+      never:"Nunca da un plazo por bueno sin tu confirmación." },
+    { name:"Memoria de errores", role:"Aprende de lo que ya salió mal una vez", icon:"ti-petrol", on:false,
+      does:["Guarda las reglas que aprueba el equipo","Aplica lo aprendido a casos parecidos","Propone reglas nuevas cuando detecta un patrón"],
+      never:"Nunca activa una regla nueva sin que la apruebes antes." }
+  ];
+  function renderAgents(){
+    $("#agentsGrid").innerHTML = agents.map(function(a, i){
+      return '<article class="card agent' + (a.on ? "" : " off") + '">' +
+        '<div class="agent-head"><span class="task-icon ' + a.icon + '">' +
+          '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.3 4.4 1.9 5 4.8"/></svg></span>' +
+          '<div><h3>' + a.name + '</h3><p class="role">' + a.role + '</p></div></div>' +
+        '<ul>' + a.does.map(function(d){
+          return '<li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span>' + d + '</span></li>';
+        }).join("") + '</ul>' +
+        '<div class="never"><strong>Qué nunca hace:</strong> ' + a.never + '</div>' +
+        '<div class="agent-foot">' +
+          '<button type="button" class="switch" role="switch" aria-checked="' + a.on + '" data-agent="' + i + '" aria-label="Activar ' + a.name + '"></button>' +
+          '<span class="switch-label">' + (a.on ? "Activo en la demo" : "En pausa") + '</span>' +
+          (a.on ? '<span class="badge badge-green"><span class="dot"></span>Trabajando</span>' : '<span class="badge badge-neutral"><span class="dot"></span>Esperando tu OK</span>') +
+        '</div></article>';
+    }).join("");
+    $$("#agentsGrid .switch").forEach(function(sw){
+      sw.addEventListener("click", function(){
+        var a = agents[Number(sw.getAttribute("data-agent"))];
+        a.on = !a.on;
+        renderAgents();
+        toast(a.on ? a.name + ": activado. Trabajará solo dentro de sus límites." : a.name + ": en pausa. No tocará nada hasta que lo reactives.");
+      });
+    });
+  }
+
+  /* ---------- Automatizaciones por sector ---------- */
+  var sectors = {
+    gestorías: null,
+    gestorias: {
+      label:"Gestorías y asesorías",
+      title:"Gestorías y asesorías",
+      desc:"Facturas, requerimientos y vencimientos que hoy se persiguen a mano, revisados antes de que lleguen a tu mesa.",
+      pain:"Dolor típico: perseguir documentos al cliente",
+      autos:[
+        { name:"Facturas que se leen solas", desc:"El cliente manda la foto o el PDF; el agente extrae importe, IVA y proveedor y lo deja listo para contabilizar.", saves:"Ejemplo: 6 h/semana de picado manual",
+          flow:["Llega la factura","Extrae y comprueba","Tú apruebas","A contabilidad"],
+          detail:["Foto, PDF o correo del cliente","Lee importe, fecha, IVA y proveedor; avisa si falta algo","Confirmas los datos con un clic","Asiento preparado y factura archivada"] },
+        { name:"Requerimientos sin sustos", desc:"Cada requerimiento se compara con el expediente: si el cliente o el periodo no coinciden, salta el aviso.", saves:"Ejemplo: errores cazados antes de responder",
+          flow:["Llega el requerimiento","Compara con el expediente","Tú decides","Respuesta preparada"],
+          detail:["Notificación electrónica o correo","Contrasta cliente, periodo e importe","Validas el plazo y la respuesta","Borrador listo para presentar"] },
+        { name:"Vencimientos ordenados", desc:"Trimestres, modelos y plazos de cada cliente en una sola lista, con recordatorios antes de que venzan.", saves:"Ejemplo: cero vencimientos olvidados",
+          flow:["Calendario fiscal","Ordena y recuerda","Tú confirmas","Cliente avisado"],
+          detail:["Fechas de cada obligación por cliente","Prioriza la semana y detecta huecos","Das el visto bueno al aviso","Correo al cliente con lo que falta"] },
+        { name:"Pedir documentos sin perseguir", desc:"El agente detecta qué falta de cada cliente y prepara el mensaje pidiéndolo, con tu tono.", saves:"Ejemplo: 3 h/semana de correos de seguimiento",
+          flow:["Falta un documento","Prepara el mensaje","Tú lo apruebas","Seguimiento automático"],
+          detail:["Lista de documentos por cliente","Redacta la petición y programa el recordatorio","Revisas y envías con un clic","Si no responde, te avisa a ti"] }
+      ]
+    },
+    despachos: {
+      label:"Despachos y procuradores",
+      title:"Despachos y procuradores",
+      desc:"Notificaciones revisadas antes de tramitarlas: el caso Rubí/Sabadell es el ejemplo estrella de esta demo.",
+      pain:"Dolor típico: tramitar con el juzgado equivocado",
+      autos:[
+        { name:"Copiloto anti-errores", desc:"Compara asunto, archivo, PDF y cuerpo de cada notificación. Si el juzgado o el procedimiento no coinciden, para y avisa.", saves:"Ejemplo: el error se caza antes de tramitar",
+          flow:["Llega la notificación","Compara las 4 fuentes","Tú decides","Trámite seguro"],
+          detail:["Correo con PDF adjunto","Contrasta juzgado, procedimiento y plazo","Confirmas la incoherencia o la descartas","Se prepara la aclaración o el trámite"] },
+        { name:"Plazos bajo control", desc:"Cada plazo calculado, ordenado y recordado. Ninguno se da por bueno sin tu confirmación.", saves:"Ejemplo: semana vista de un vistazo",
+          flow:["Notificación leída","Calcula el vencimiento","Tú lo confirmas","Recordatorios activos"],
+          detail:["Fecha y plazo del documento","Propone vencimiento y prioridad","Validas desde qué día cuenta","Avisos dos días antes y el mismo día"] },
+        { name:"Resumen diario del despacho", desc:"Cada mañana: qué ha entrado, qué urge y qué borradores esperan tu firma. Sin abrir diez correos.", saves:"Ejemplo: 45 min/día de revisión",
+          flow:["Correo de la noche","Resume y ordena","Tú priorizas","Equipo alineado"],
+          detail:["Bandeja completa revisada","Tres cosas que necesitan decisión","Eliges por dónde empezar","Resumen compartido con el equipo"] },
+        { name:"Respuestas al cliente preparadas", desc:"Borradores claros sobre el estado de su procedimiento, con tu tono y sin datos de otros clientes.", saves:"Ejemplo: responder en 2 minutos",
+          flow:["Pregunta del cliente","Prepara el borrador","Tú lo apruebas","Respuesta enviada"],
+          detail:["Correo o mensaje del cliente","Resume el expediente y redacta","Revisas, ajustas y envías","Queda registrado en el expediente"] }
+      ]
+    },
+    inmobiliarias: {
+      label:"Inmobiliarias",
+      title:"Inmobiliarias",
+      desc:"Leads que no se enfrían, visitas ordenadas y documentación comprobada antes de la firma.",
+      pain:"Dolor típico: leads sin responder a tiempo",
+      autos:[
+        { name:"Leads atendidos en minutos", desc:"Cada interesado recibe respuesta preparada con inmuebles parecidos; tú apruebas antes de enviar.", saves:"Ejemplo: primera respuesta en <15 min",
+          flow:["Entra un lead","Prepara la respuesta","Tú la apruebas","Visita propuesta"],
+          detail:["Portal, web o WhatsApp","Cruza presupuesto y zona con tu cartera","Das el OK al mensaje","Propuesta de visita en el calendario"] },
+        { name:"Seguimiento que no se olvida", desc:"Quién visitó qué, quién dudaba por el precio y a quién toca llamar hoy, en una lista clara.", saves:"Ejemplo: 4 h/semana de seguimiento",
+          flow:["Visita realizada","Resume y programa","Tú llamas","Siguiente paso creado"],
+          detail:["Notas de la visita y del cliente","Detecta objeciones y prepara argumentos","Decides la llamada del día","Recordatorio si no contesta"] },
+        { name:"Documentación comprobada", desc:"Nóminas, DNI y contratos revisados: si falta una página o no coincide un nombre, te avisa.", saves:"Ejemplo: firmas sin sorpresas",
+          flow:["Llega la documentación","Comprueba y ordena","Tú validas","Expediente listo"],
+          detail:["PDF y fotos del cliente","Contrasta nombres, fechas y páginas","Confirmas que está completo","Carpeta ordenada para la firma"] },
+        { name:"Anuncios actualizados", desc:"Precios y descripciones coherentes en todos los portales; si uno se queda viejo, salta el aviso.", saves:"Ejemplo: cero anuncios desactualizados",
+          flow:["Cambia un precio","Detecta diferencias","Tú apruebas","Portales al día"],
+          detail:["Tu cartera de inmuebles","Compara portales y detecta incoherencias","Validas el cambio","Actualización preparada en cada portal"] }
+      ]
+    },
+    clinicas: {
+      label:"Clínicas",
+      title:"Clínicas",
+      desc:"Citas confirmadas, huecos rellenos y consentimientos en regla, sin saturar a recepción.",
+      pain:"Dolor típico: huecos y ausencias sin avisar",
+      autos:[
+        { name:"Confirmación de citas", desc:"Recordatorios amables con confirmación en un toque; si alguien cancela, el hueco se ofrece a la lista de espera.", saves:"Ejemplo: menos ausencias sin avisar",
+          flow:["Cita mañana","Recuerda y confirma","Recepción valida","Hueco rellenado"],
+          detail:["Agenda del día siguiente","Envía recordatorio preparado","Recepción aprueba los cambios","Lista de espera avisada"] },
+        { name:"Consentimientos en regla", desc:"Cada consentimiento comprobado y archivado con su paciente; si falta una firma, aviso antes de la visita.", saves:"Ejemplo: cero papeles a última hora",
+          flow:["Llega el consentimiento","Comprueba firma y datos","Tú validas","Archivado en ficha"],
+          detail:["Formulario firmado en papel o digital","Contrasta paciente, tratamiento y firma","Confirmas que es correcto","Guardado en la historia del paciente"] },
+        { name:"Respuestas a dudas frecuentes", desc:"Horarios, precios orientativos y preparación previa, con borradores que tu equipo aprueba.", saves:"Ejemplo: recepción respira",
+          flow:["Pregunta un paciente","Prepara la respuesta","Equipo aprueba","Paciente informado"],
+          detail:["WhatsApp, correo o web","Busca la respuesta aprobada por la clínica","Revisas y envías","Si es clínico, pasa a una persona"] },
+        { name:"Revisiones que no se pierden", desc:"Pacientes a los que toca revisión, detectados y contactados con un mensaje preparado.", saves:"Ejemplo: agenda más llena y sana",
+          flow:["Toca revisión","Prepara el mensaje","Tú lo apruebas","Cita reservada"],
+          detail:["Historial de tratamientos","Selecciona a quién toca y redacta","Das el visto bueno","Reserva y recordatorio automáticos"] }
+      ]
+    },
+    talleres: {
+      label:"Talleres",
+      title:"Talleres",
+      desc:"Presupuestos claros, piezas vigiladas y clientes avisados sin que el teléfono no pare.",
+      pain:"Dolor típico: presupuestos que tardan días",
+      autos:[
+        { name:"Presupuestos en el día", desc:"Foto y descripción de la avería se convierten en borrador de presupuesto con mano de obra y piezas.", saves:"Ejemplo: presupuesto el mismo día",
+          flow:["Llega la avería","Prepara el presupuesto","Tú lo apruebas","Cliente lo recibe"],
+          detail:["Foto, audio o correo del cliente","Estima piezas y horas con tus tarifas","Ajustas y das el OK","Envío y seguimiento si no responde"] },
+        { name:"Piezas bajo control", desc:"Qué pieza falta, cuándo llega y qué coche está parado por ella, sin preguntar tres veces.", saves:"Ejemplo: menos coches parados",
+          flow:["Pedido a proveedor","Vigila la entrega","Tú decides","Cliente avisado"],
+          detail:["Pedidos y albaranes","Detecta retrasos y cruza con la agenda","Reprogramas si hace falta","Aviso al cliente con nueva fecha"] },
+        { name:"Aviso de recogida", desc:"Coche listo, factura preparada y mensaje amable para que el cliente venga a recogerlo.", saves:"Ejemplo: patio despejado",
+          flow:["Reparación terminada","Prepara factura y aviso","Tú lo apruebas","Cliente recoge"],
+          detail:["Orden de trabajo cerrada","Resume trabajos e importe","Revisas la factura","Mensaje de recogida enviado"] },
+        { name:"Reseñas sin perseguir", desc:"Tras la recogida, mensaje de agradecimiento con enlace a reseña, solo a clientes contentos.", saves:"Ejemplo: más reseñas de 5 estrellas",
+          flow:["Cliente recoge","Prepara el mensaje","Tú lo apruebas","Reseña publicada"],
+          detail:["Entrega completada","Detecta el buen momento y redacta","Das el visto bueno","Seguimiento suave si no responde"] }
+      ]
+    }
+  };
+  delete sectors["gestorías"];
+  var sectorOrder = ["gestorias","despachos","inmobiliarias","clinicas","talleres"];
+  var currentSector = "despachos";
+  var selectedAuto = 0;
+
+  function renderSectors(){
+    $("#sectorRow").innerHTML = sectorOrder.map(function(key){
+      return '<button type="button" role="tab" aria-selected="' + (key === currentSector) + '" class="sector-btn' + (key === currentSector ? " active" : "") + '" data-sector="' + key + '">' + sectors[key].label + '</button>';
+    }).join("");
+    $$("#sectorRow .sector-btn").forEach(function(b){
+      b.addEventListener("click", function(){
+        currentSector = b.getAttribute("data-sector");
+        selectedAuto = 0;
+        renderSectors();
+        var sel = $("#presentSector");
+        if (sel) sel.value = currentSector;
+      });
+    });
+    var s = sectors[currentSector];
+    $("#sectorTitle").textContent = s.title;
+    $("#sectorDesc").textContent = s.desc;
+    $("#sectorPain").textContent = s.pain;
+    $("#autoGrid").innerHTML = s.autos.map(function(a, i){
+      return '<button type="button" class="card auto' + (i === selectedAuto ? " selected" : "") + '" data-auto="' + i + '">' +
+        '<span class="badge badge-neutral">Automatización ' + (i + 1) + '</span>' +
+        '<h3>' + a.name + '</h3><p>' + a.desc + '</p>' +
+        '<span class="flow">' + a.flow.map(function(step, j){
+          return '<span class="step' + (j === 2 ? " human" : "") + '">' + step + '</span>' + (j < a.flow.length - 1 ? '<span class="arrow">→</span>' : "");
+        }).join("") + '</span>' +
+        '<div class="saves">' + a.saves + '</div></button>';
+    }).join("");
+    $$("#autoGrid .auto").forEach(function(b){
+      b.addEventListener("click", function(){
+        selectedAuto = Number(b.getAttribute("data-auto"));
+        renderSectors();
+        $("#autoDetail").scrollIntoView({ behavior:"smooth", block:"nearest" });
+      });
+    });
+    var a = s.autos[selectedAuto];
+    var heads = ["Entrada","Revisión del agente","Aprobación humana","Resultado"];
+    $("#autoDetail").innerHTML =
+      '<h3>' + a.name + ' <span class="serif" style="color:var(--terra);font-size:19px">— así funcionaría en tu ' + (currentSector === "despachos" ? "despacho" : currentSector === "gestorias" ? "gestoría" : currentSector === "inmobiliarias" ? "inmobiliaria" : currentSector === "clinicas" ? "clínica" : "taller") + '</span></h3>' +
+      '<div class="cols">' + a.detail.map(function(d, i){
+        return '<div class="col' + (i === 2 ? " human" : "") + '"><h4>' + (i + 1) + ' · ' + heads[i] + '</h4><p>' + d + '</p></div>';
+      }).join("") + '</div>' +
+      '<p style="margin-top:16px;color:var(--muted);font-size:14.5px">El paso 3 es innegociable: <strong style="color:var(--ink)">una persona aprueba antes de que pase nada.</strong></p>';
+    $("#autoDetail").classList.add("show");
+  }
+
+  /* ---------- Aprobaciones ---------- */
+  var approvals = [
+    { id:1, priority:"red", priorityText:"Urgente", title:"Confirmar incoherencia Rubí / Sabadell",
+      why:"El agente ha parado la tramitación porque el juzgado del asunto no coincide con el del PDF. Propone pedir aclaración antes de que corra el plazo.",
+      evidence:["Asunto: <strong>Rubí</strong>","PDF: <strong>Sabadell</strong>","Procedimiento: <strong>412/2026</strong>"],
+      approve:"Aprobar y pedir aclaración", state:"pending" },
+    { id:2, priority:"amber", priorityText:"Revisar hoy", title:"Plazo de 10 días desde la recepción (18 dic)",
+      why:"El requerimiento 98/2026 indica 10 días desde la notificación. El agente propone contar desde la recepción y ya ha creado el recordatorio.",
+      evidence:["Documento: <strong>16 dic</strong>","Recepción: <strong>18 dic</strong>","Vencimiento propuesto: <strong>2 ene</strong>"],
+      approve:"Aprobar plazo", state:"pending" },
+    { id:3, priority:"green", priorityText:"Listo", title:"Borrador de acuse al cliente ficticio S.L.",
+      why:"«Gracias por la documentación. Está completa y la hemos incorporado al procedimiento 98/2026. Te avisamos en cuanto haya novedades.»",
+      evidence:["Tono: <strong>el habitual del despacho</strong>","Datos: <strong>solo de este cliente</strong>"],
+      approve:"Aprobar y enviar borrador", state:"pending" }
+  ];
+  var history = [
+    { when:"Ayer 17:42", text:"<strong>Marta</strong> aprobó el recordatorio de vencimiento del procedimiento 412/2026." },
+    { when:"Ayer 13:05", text:"<strong>El equipo</strong> descartó un aviso duplicado; el agente dejó de repetirlo." },
+    { when:"Lunes 09:18", text:"<strong>Marta</strong> activó la regla «comparar siempre asunto y PDF» propuesta por la memoria de errores." }
+  ];
+
+  function pendingApprovals(){ return approvals.filter(function(a){ return a.state === "pending"; }).length; }
+  function renderApprovals(){
+    var pending = pendingApprovals();
+    $("#approvalSummary").innerHTML = pending === 0
+      ? "Todo decidido. Buen trabajo."
+      : pending + (pending === 1 ? " decisión pendiente" : " decisiones pendientes");
+    if (pending === 0){
+      $("#approvalList").innerHTML = '<div class="empty"><span class="serif">Nada esperando tu decisión</span>La bandeja está revisada, los plazos vigilados y los borradores aprobados. Así se siente una mañana tranquila.</div>';
+    } else {
+      $("#approvalList").innerHTML = approvals.filter(function(a){ return a.state === "pending"; }).map(function(a){
+        return '<article class="card approval">' +
+          '<div class="approval-head"><div style="flex:1;min-width:240px"><h3>' + a.title + '</h3><p class="why">' + a.why + '</p></div>' +
+          badgeFor(a.priority, a.priorityText) + '</div>' +
+          '<div class="evidence"><strong>Evidencia:</strong> ' + a.evidence.join('<span class="sep">·</span>') + '</div>' +
+          '<div class="decision-bar">' +
+            '<button type="button" class="btn btn-sage btn-big" data-approve="' + a.id + '">' +
+              '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>' + a.approve + '</button>' +
+            '<button type="button" class="btn btn-secondary btn-big" data-changes="' + a.id + '">Pedir cambios</button>' +
+            '<button type="button" class="btn btn-danger-soft btn-big" data-discard="' + a.id + '">Descartar</button>' +
+          '</div></article>';
+      }).join("");
+    }
+    $$("#approvalList [data-approve]").forEach(function(b){
+      b.addEventListener("click", function(){ decide(Number(b.getAttribute("data-approve")), "approved"); });
+    });
+    $$("#approvalList [data-changes]").forEach(function(b){
+      b.addEventListener("click", function(){ decide(Number(b.getAttribute("data-changes")), "changes"); });
+    });
+    $$("#approvalList [data-discard]").forEach(function(b){
+      b.addEventListener("click", function(){ decide(Number(b.getAttribute("data-discard")), "discarded"); });
+    });
+    $("#historyList").innerHTML = history.map(function(h){
+      return '<div class="history-item"><span class="when num">' + h.when + '</span><span>' + h.text + '</span></div>';
+    }).join("");
+    updateCounts();
+  }
+  function decide(id, action){
+    var a = approvals.filter(function(x){ return x.id === id; })[0];
+    a.state = action;
+    var now = new Date();
+    var hh = ("0" + now.getHours()).slice(-2), mm = ("0" + now.getMinutes()).slice(-2);
+    var verb = action === "approved" ? "aprobó" : action === "changes" ? "pidió cambios en" : "descartó";
+    history.unshift({ when:"Hoy " + hh + ":" + mm, text:"<strong>Tú</strong> " + verb + " «" + a.title + "»." });
+    renderApprovals();
+    if (action === "approved") toast("Aprobado: «" + a.title + "». Queda registrado en el historial.");
+    else if (action === "changes") toast("Cambios pedidos. El agente rehace la propuesta y vuelve a enseñártela.");
+    else toast("Descartado. El agente no insistirá con esto.");
+    if (pendingApprovals() === 0) setTimeout(function(){ toast("Todo decidido. Así termina una mañana con Norventis."); }, 600);
+  }
+
+  function updateCounts(){
+    var pending = pendingApprovals();
+    var inboxOpen = mails.filter(function(m){ return m.status !== "green" && !resolvedMails[m.id]; }).length;
+    $("#navApprovalCount").textContent = pending;
+    $("#navApprovalCount").style.display = pending === 0 ? "none" : "";
+    $("#navInboxCount").textContent = inboxOpen;
+    $("#navInboxCount").style.display = inboxOpen === 0 ? "none" : "";
+    $("#hoyPending").textContent = pending === 0 ? "Nada" : pending + (pending === 1 ? " cosa" : " cosas");
+  }
+
+  /* ---------- Resultados: gráfico ---------- */
+  var chartData = {
+    week: { values:[1.5,2,2.5,2,3], labels:["Lun","Mar","Mié","Jue","Vie"], note:"Ejemplo ilustrativo: unas 11 horas de revisión recuperadas en una semana de despacho ficticio. Sin promesas: cada empresa parte de un proceso distinto." },
+    month:{ values:[8,11,10,13], labels:["Semana 1","Semana 2","Semana 3","Semana 4"], note:"Ejemplo ilustrativo: 42 horas en un mes. Lo importante no es la cifra exacta, es que la revisión repetitiva deja de depender de una sola persona." }
+  };
+  var chartMode = "week";
+  function renderChart(){
+    var d = chartData[chartMode];
+    var max = Math.max.apply(null, d.values);
+    $("#chartBars").innerHTML = d.values.map(function(v, i){
+      var h = Math.round((v / max) * 100);
+      return '<div class="bar-col"><span class="bar-val num">' + String(v).replace(".", ",") + ' h</span>' +
+        '<div class="bar' + (i === d.values.length - 1 ? " terra" : "") + '" style="height:' + h + '%"></div></div>';
+    }).join("");
+    $("#chartLabels").innerHTML = d.labels.map(function(l){ return "<span>" + l + "</span>"; }).join("");
+    $("#chartNote").textContent = d.note;
+    $("#chartWeek").classList.toggle("active", chartMode === "week");
+    $("#chartMonth").classList.toggle("active", chartMode === "month");
+  }
+  $("#chartWeek").addEventListener("click", function(){ chartMode = "week"; renderChart(); });
+  $("#chartMonth").addEventListener("click", function(){ chartMode = "month"; renderChart(); });
+
+  /* ---------- Presentación guiada 90 s ---------- */
+  var sectorScript = {
+    despachos:"Lo mismo se adapta a vuestro despacho: notificaciones, plazos y respuestas al cliente.",
+    gestorias:"Lo mismo se adapta a vuestra gestoría: facturas, requerimientos y vencimientos.",
+    inmobiliarias:"Lo mismo se adapta a vuestra inmobiliaria: leads, visitas y documentación.",
+    clinicas:"Lo mismo se adapta a vuestra clínica: citas, huecos y consentimientos.",
+    talleres:"Lo mismo se adapta a vuestro taller: presupuestos, piezas y avisos de recogida."
+  };
+  var steps = [
+    { screen:"hoy", label:"Hoy", duration:10, time:"0–10 s · Pantalla Hoy",
+      title:"Esto veríais cada mañana",
+      desc:"La bandeja ya revisada, tres decisiones claras y los vencimientos de la semana. Sin abrir diez correos para saber por dónde empezar.",
+      script:"«Si tu equipo pierde horas revisando correo y documentos, esto es lo que veríais cada mañana.»",
+      mock:'<div class="mock-bar"><span></span><span></span><span></span></div>' +
+        '<div class="mock-metrics"><div class="mock-metric"><div class="n num">12</div><div class="t">revisados</div></div>' +
+        '<div class="mock-metric"><div class="n num" style="color:var(--red)">2</div><div class="t">incoherencias</div></div>' +
+        '<div class="mock-metric"><div class="n num" style="color:var(--sage)">4</div><div class="t">borradores</div></div></div>' +
+        '<div class="mock-card"><h4>Necesita tu decisión</h4><p>3 cosas, ordenadas por urgencia. El resto ya está hecho.</p></div>' +
+        '<div class="mock-line" style="width:72%"></div><div class="mock-line" style="width:54%"></div>' },
+    { screen:"bandeja", label:"El caso", duration:20, time:"10–30 s · Bandeja, caso Rubí / Sabadell",
+      title:"El error se caza antes de tramitar",
+      desc:"El asunto dice Juzgado de Rubí; la primera página del PDF dice Sabadell. El agente compara las cuatro fuentes y para el trámite con la evidencia al lado.",
+      script:"«El agente compara asunto, PDF y datos. Aquí detecta que no coincide el juzgado antes de tramitarlo.»",
+      mock:'<div class="mock-bar"><span></span><span></span><span></span></div>' +
+        '<div class="mock-card"><h4>Asunto del correo</h4><p>Juzgado de <span class="hl-red">Rubí</span> · Procedimiento 412/2026</p></div>' +
+        '<div class="mock-card"><h4>Primera página del PDF</h4><p>Juzgado de <span class="hl-red">Sabadell</span> · Procedimiento 412/2026</p></div>' +
+        '<span class="badge badge-red" style="align-self:flex-start"><span class="dot"></span>No coincide el juzgado</span>' },
+    { screen:"aprobaciones", label:"Aprobación", duration:15, time:"30–45 s · Aprobaciones",
+      title:"No actúa solo: tú decides",
+      desc:"Cada propuesta llega con su evidencia y tres botones grandes: aprobar, pedir cambios o descartar. Todo queda registrado con quién y cuándo.",
+      script:"«No actúa solo: propone, enseña la evidencia y tú decides.»",
+      mock:'<div class="mock-bar"><span></span><span></span><span></span></div>' +
+        '<div class="mock-card"><h4>Confirmar incoherencia Rubí / Sabadell</h4><p>Evidencia: asunto Rubí · PDF Sabadell · 412/2026</p></div>' +
+        '<div style="display:flex;gap:9px;flex-wrap:wrap"><span class="btn btn-sage" style="flex:1;min-height:48px">Aprobar</span>' +
+        '<span class="btn btn-secondary" style="flex:1;min-height:48px">Pedir cambios</span></div>' +
+        '<p style="font-size:13.5px;color:var(--muted)">El agente propone. Tú decides.</p>' },
+    { screen:"automatizaciones", label:"Tu sector", duration:20, time:"45–65 s · Automatizaciones por sector",
+      title:"Adaptado a tu proceso, no al revés",
+      desc:"Entrada, revisión del agente, aprobación humana y resultado. El mismo cuidado aplicado al proceso que más tiempo te quita.",
+      script:"", /* se rellena según sector */
+      mock:'<div class="mock-bar"><span></span><span></span><span></span></div>' +
+        '<div class="mock-card"><h4>Entrada</h4><p>Correo, documento o petición del cliente.</p></div>' +
+        '<div class="mock-card"><h4>Revisión del agente → tu aprobación</h4><p>Comprueba, prepara y espera tu OK.</p></div>' +
+        '<div class="mock-card"><h4>Resultado</h4><p>Trámite seguro, sin revisión repetitiva.</p></div>' },
+    { screen:"resultados", label:"Resultados", duration:15, time:"65–80 s · Resultados",
+      title:"Quitar trabajo mecánico, no personas",
+      desc:"Antes y después con datos de ejemplo: horas de revisión recuperadas, errores cazados a tiempo y plazos que ya no viven en la cabeza de nadie.",
+      script:"«La idea no es sustituir a nadie; es quitar revisión repetitiva y errores evitables.»",
+      mock:'<div class="mock-bar"><span></span><span></span><span></span></div>' +
+        '<div class="mock-metrics"><div class="mock-metric"><div class="n num">11 h</div><div class="t">por semana*</div></div>' +
+        '<div class="mock-metric"><div class="n num">9</div><div class="t">errores cazados*</div></div>' +
+        '<div class="mock-metric"><div class="n num">0</div><div class="t">plazos vencidos*</div></div></div>' +
+        '<p style="font-size:13px;color:var(--muted)">*Ejemplo ilustrativo con datos ficticios.</p>' +
+        '<div class="mock-line" style="width:84%"></div><div class="mock-line" style="width:63%"></div>' },
+    { screen:"hoy", label:"Cierre", duration:10, time:"80–90 s · Cierre y llamada a la acción",
+      title:"¿Qué proceso te quita más tiempo?",
+      desc:"Cierre cercano, sin presión: una conversación corta para ver qué automatizar primero en su empresa. Norventis · norventis.es",
+      script:"«Si quieres, revisamos en 15 minutos qué proceso automatizaría primero en tu empresa.»",
+      mock:'<div class="mock-bar"><span></span><span></span><span></span></div>' +
+        '<div style="text-align:center;padding:18px 6px"><div class="brand-mark" style="margin:0 auto 14px;width:54px;height:54px;font-size:25px;border-radius:16px">N</div>' +
+        '<h4 style="margin:0;font-size:21px">Norventis</h4>' +
+        '<p style="color:var(--muted);margin-top:5px">norventis.es</p>' +
+        '<p class="serif" style="font-size:20px;color:var(--terra-dark);margin-top:14px">El agente propone. Tú decides.</p></div>' }
+  ];
+  var totalDuration = steps.reduce(function(s, x){ return s + x.duration; }, 0);
+  var stepIndex = 0, stepElapsed = 0, playing = false, playTimer = null;
+
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+  }
+  function elapsedBefore(i){
+    return steps.slice(0, i).reduce(function(s, x){ return s + x.duration; }, 0);
+  }
+  function renderStep(){
+    var st = steps[stepIndex];
+    $("#presentTime").textContent = st.time;
+    $("#presentTitle").textContent = st.title;
+    $("#presentDesc").textContent = st.desc;
+    $("#presentScript").textContent = stepIndex === 3
+      ? "«" + sectorScript[currentSector] + "»"
+      : st.script;
+    $("#presentMock").innerHTML = st.mock;
+    $("#stepCounter").textContent = "Paso " + (stepIndex + 1) + " de " + steps.length;
+    $("#stepDots").innerHTML = steps.map(function(s, i){
+      return '<button type="button" class="step-dot' + (i === stepIndex ? " active" : i < stepIndex ? " done" : "") + '" data-step="' + i + '">' +
+        '<span class="num">' + (i + 1) + '</span> ' + s.label + ' <span class="num" style="opacity:.75">' + s.duration + 's</span></button>';
+    }).join("");
+    $$("#stepDots .step-dot").forEach(function(b){
+      b.addEventListener("click", function(){
+        stepIndex = Number(b.getAttribute("data-step"));
+        stepElapsed = 0;
+        renderStep();
+      });
+    });
+    $("#prevStep").disabled = stepIndex === 0;
+    $("#nextStep").disabled = stepIndex === steps.length - 1;
+    updateTimer();
+  }
+  function updateTimer(){
+    var elapsed = elapsedBefore(stepIndex) + stepElapsed;
+    $("#timerText").textContent = fmt(elapsed) + " / " + fmt(totalDuration);
+    $("#progressFill").style.width = Math.min(100, (elapsed / totalDuration) * 100) + "%";
+  }
+  function setPlaying(on){
+    playing = on;
+    $("#playLabel").textContent = on ? "Pausar" : (stepIndex === steps.length - 1 && stepElapsed >= steps[stepIndex].duration ? "Ver otra vez" : "Reproducir recorrido");
+    $("#playIcon").innerHTML = on
+      ? '<rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/>'
+      : '<path d="M8 5.5v13l11-6.5Z"/>';
+    clearInterval(playTimer);
+    if (on){
+      playTimer = setInterval(function(){
+        stepElapsed += 0.25;
+        if (stepElapsed >= steps[stepIndex].duration){
+          if (stepIndex < steps.length - 1){
+            stepIndex += 1;
+            stepElapsed = 0;
+            renderStep();
+            return;
+          }
+          stepElapsed = steps[stepIndex].duration;
+          setPlaying(false);
+          toast("Recorrido terminado: 90 segundos. Listo para grabar.");
+        }
+        updateTimer();
+      }, 250);
+    }
+  }
+  $("#playBtn").addEventListener("click", function(){
+    if (!playing && stepIndex === steps.length - 1 && stepElapsed >= steps[stepIndex].duration){
+      stepIndex = 0; stepElapsed = 0; renderStep();
+    }
+    setPlaying(!playing);
+  });
+  $("#nextStep").addEventListener("click", function(){
+    if (stepIndex < steps.length - 1){ stepIndex += 1; stepElapsed = 0; renderStep(); }
+  });
+  $("#prevStep").addEventListener("click", function(){
+    if (stepIndex > 0){ stepIndex -= 1; stepElapsed = 0; renderStep(); }
+  });
+  $("#restartBtn").addEventListener("click", function(){
+    setPlaying(false);
+    stepIndex = 0; stepElapsed = 0; renderStep();
+    toast("Recorrido reiniciado. Cuando quieras, pulsa reproducir y graba.");
+  });
+  $("#openStepScreen").addEventListener("click", function(){
+    var target = steps[stepIndex].screen;
+    goto(target);
+    toast("Pantalla «" + steps[stepIndex].label + "» abierta. Vuelve a Presentación para seguir el guion.");
+  });
+  $("#presentSector").addEventListener("change", function(e){
+    currentSector = e.target.value;
+    selectedAuto = 0;
+    renderSectors();
+    renderStep();
+    toast("Vídeo personalizado para " + sectors[currentSector].label.toLowerCase() + ".");
+  });
+  document.addEventListener("keydown", function(e){
+    if (currentScreen !== "presentacion") return;
+    if (e.key === "ArrowRight") $("#nextStep").click();
+    else if (e.key === "ArrowLeft") $("#prevStep").click();
+    else if (e.key === " " && e.target === document.body){ e.preventDefault(); $("#playBtn").click(); }
+  });
+
+  /* ---------- Arranque ---------- */
+  renderInbox();
+  renderAgents();
+  renderSectors();
+  renderApprovals();
+  renderChart();
+  renderStep();
+  updateCounts();
+})();
+</script>
+</body>
+</html>
